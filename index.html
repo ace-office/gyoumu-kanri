@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>建設業許可申請管理 — ACE行政書士事務所</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface2: #f3f2ee;
+  --border: rgba(0,0,0,0.10);
+  --border2: rgba(0,0,0,0.18);
+  --text: #1a1a18;
+  --text2: #5a5954;
+  --text3: #9a9892;
+  --accent: #2a5ca8;
+  --accent-light: #e8eef8;
+  --accent-text: #1a3d75;
+  --green: #2a7a4a;
+  --green-light: #e6f4ec;
+  --green-text: #1a5030;
+  --amber: #b86a10;
+  --amber-light: #fdf0e0;
+  --amber-text: #7a4408;
+  --red: #b82a2a;
+  --red-light: #fbeaea;
+  --red-text: #7a1a1a;
+  --gray-light: #f0efeb;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a18;
+    --surface: #242422;
+    --surface2: #2c2c2a;
+    --border: rgba(255,255,255,0.10);
+    --border2: rgba(255,255,255,0.18);
+    --text: #e8e7e3;
+    --text2: #a8a7a3;
+    --text3: #686764;
+    --accent: #5a8cd8;
+    --accent-light: #1a2640;
+    --accent-text: #a0c0f0;
+    --green: #5ab87a;
+    --green-light: #0e2a1a;
+    --green-text: #90d8a8;
+    --amber: #e89040;
+    --amber-light: #2a1a08;
+    --amber-text: #f0c080;
+    --red: #e87070;
+    --red-light: #2a1010;
+    --red-text: #f0a0a0;
+    --gray-light: #2a2a28;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+
+/* Layout */
+.app { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; min-height: 100vh; background: var(--surface); border-right: 0.5px solid var(--border); padding: 0; position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 100; }
+.main { margin-left: 220px; flex: 1; padding: 28px 32px; max-width: 1100px; }
+
+/* Sidebar */
+.sidebar-header { padding: 20px 16px 16px; border-bottom: 0.5px solid var(--border); }
+.sidebar-logo { font-size: 11px; color: var(--text3); letter-spacing: 0.05em; margin-bottom: 4px; }
+.sidebar-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.sidebar-nav { padding: 8px 0; }
+.nav-section { padding: 14px 16px 4px; font-size: 10px; letter-spacing: 0.08em; color: var(--text3); text-transform: uppercase; }
+.nav-item { display: flex; align-items: center; gap: 8px; padding: 7px 16px; cursor: pointer; font-size: 13px; color: var(--text2); border-left: 2px solid transparent; transition: all 0.15s; }
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { color: var(--accent); background: var(--accent-light); border-left-color: var(--accent); }
+.nav-item i { font-size: 16px; }
+.client-list { padding: 4px 0; }
+.client-item { padding: 6px 16px 6px 24px; cursor: pointer; font-size: 12px; color: var(--text2); border-left: 2px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.client-item:hover { background: var(--surface2); color: var(--text); }
+.client-item.active { color: var(--accent); background: var(--accent-light); border-left-color: var(--accent); }
+.client-badge { display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 3px; margin-left: 4px; background: var(--amber-light); color: var(--amber-text); }
+.client-badge.done { background: var(--green-light); color: var(--green-text); }
+
+/* Top bar */
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.topbar-title { font-size: 18px; font-weight: 500; }
+.topbar-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+.btn:hover { background: var(--surface2); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { opacity: 0.9; background: var(--accent); }
+.btn i { font-size: 16px; }
+
+/* Cards */
+.card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 20px 24px; margin-bottom: 16px; }
+.card-title { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.card-title i { font-size: 16px; }
+
+/* Stats row */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.stat-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+.stat-value { font-size: 22px; font-weight: 500; }
+.stat-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* Progress bar */
+.progress-wrap { margin-bottom: 6px; }
+.progress-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+.progress-bar { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.3s; }
+.progress-fill.green { background: var(--green); }
+.progress-fill.amber { background: var(--amber); }
+
+/* Tab bar */
+.tabs { display: flex; gap: 0; border-bottom: 0.5px solid var(--border); margin-bottom: 20px; }
+.tab { padding: 8px 16px; font-size: 13px; cursor: pointer; color: var(--text2); border-bottom: 2px solid transparent; margin-bottom: -0.5px; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+
+/* Hearing form */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { margin-bottom: 0; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 4px; font-weight: 500; }
+.form-label .req { color: var(--red); margin-left: 2px; }
+.form-input { width: 100%; padding: 7px 10px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 13px; font-family: inherit; outline: none; transition: border 0.15s; }
+.form-input:focus { border-color: var(--accent); }
+.form-input[type="date"] { -webkit-appearance: none; }
+select.form-input { cursor: pointer; }
+textarea.form-input { resize: vertical; min-height: 70px; }
+
+/* Checklist */
+.checklist-section { margin-bottom: 16px; }
+.checklist-section-title { font-size: 12px; font-weight: 500; color: var(--text2); padding: 6px 0; margin-bottom: 4px; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.check-item { display: flex; align-items: flex-start; gap: 10px; padding: 7px 8px; border-radius: var(--radius); cursor: pointer; transition: background 0.1s; }
+.check-item:hover { background: var(--surface2); }
+.check-item input[type="checkbox"] { margin-top: 2px; width: 14px; height: 14px; cursor: pointer; accent-color: var(--accent); flex-shrink: 0; }
+.check-item-body { flex: 1; }
+.check-item-name { font-size: 13px; }
+.check-item-name.done { text-decoration: line-through; color: var(--text3); }
+.check-item-meta { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.check-item-badge { display: inline-flex; align-items: center; font-size: 10px; padding: 2px 7px; border-radius: 3px; margin-left: 6px; }
+.badge-required { background: var(--red-light); color: var(--red-text); }
+.badge-original { background: var(--amber-light); color: var(--amber-text); }
+.badge-copy { background: var(--gray-light); color: var(--text2); }
+.badge-confirm { background: var(--green-light); color: var(--green-text); }
+.status-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 3px 8px; border-radius: 20px; }
+.pill-pending { background: var(--surface2); color: var(--text2); }
+.pill-collecting { background: var(--amber-light); color: var(--amber-text); }
+.pill-done { background: var(--green-light); color: var(--green-text); }
+.pill-issue { background: var(--red-light); color: var(--red-text); }
+
+/* Client card in list */
+.client-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 0.5px solid var(--border); cursor: pointer; transition: background 0.1s; }
+.client-row:hover { background: var(--surface2); }
+.client-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: var(--accent-text); flex-shrink: 0; }
+.client-info { flex: 1; min-width: 0; }
+.client-name { font-size: 13px; font-weight: 500; }
+.client-detail { font-size: 11px; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.client-status { flex-shrink: 0; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 1px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 14px; }
+.tl-item::before { content: ''; position: absolute; left: -21px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--border2); }
+.tl-item.done::before { background: var(--green); }
+.tl-item.active::before { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.tl-label { font-size: 13px; font-weight: 500; }
+.tl-date { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+/* Notes */
+.note-item { border-left: 2px solid var(--border2); padding: 6px 10px; margin-bottom: 8px; font-size: 12px; }
+.note-date { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* Modal */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1000; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--surface); border-radius: var(--radius-lg); padding: 24px; width: 520px; max-width: 95vw; max-height: 90vh; overflow-y: auto; position: relative; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.modal-title { font-size: 15px; font-weight: 500; }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--text2); font-size: 20px; padding: 0; line-height: 1; }
+
+/* Hearing result view */
+.field-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 0.5px solid var(--border); }
+.field-row:last-child { border-bottom: none; }
+.field-key { width: 140px; font-size: 12px; color: var(--text2); flex-shrink: 0; }
+.field-val { font-size: 13px; flex: 1; }
+
+/* Empty state */
+.empty-state { text-align: center; padding: 48px 24px; color: var(--text3); }
+.empty-state i { font-size: 40px; margin-bottom: 12px; display: block; }
+.empty-state p { font-size: 13px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 16px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">ACE行政書士事務所</div>
+    <div class="sidebar-title">建設業許可申請管理</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">メニュー</div>
+    <div class="nav-item active" onclick="showView('dashboard')" id="nav-dashboard">
+      <i class="ti ti-layout-dashboard" aria-hidden="true"></i>ダッシュボード
+    </div>
+    <div class="nav-item" onclick="showView('client-list')" id="nav-client-list">
+      <i class="ti ti-users" aria-hidden="true"></i>依頼者一覧
+    </div>
+    <div class="nav-section">依頼者</div>
+    <div class="client-list" id="sidebar-clients"></div>
+  </nav>
+</aside>
+
+<!-- Main -->
+<main class="main">
+  <!-- DASHBOARD VIEW -->
+  <div id="view-dashboard">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">ダッシュボード</div>
+        <div class="topbar-sub" id="today-date"></div>
+      </div>
+      <button class="btn btn-primary" onclick="openNewClientModal()">
+        <i class="ti ti-plus" aria-hidden="true"></i>新規依頼者を登録
+      </button>
+    </div>
+    <div class="stats-row" id="stats-row"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-list-check" aria-hidden="true"></i>進行中の案件</div>
+        <div id="active-cases-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i>要対応 / 期限間近</div>
+        <div id="attention-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT LIST VIEW -->
+  <div id="view-client-list" style="display:none">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">依頼者一覧</div>
+      </div>
+      <button class="btn btn-primary" onclick="openNewClientModal()">
+        <i class="ti ti-plus" aria-hidden="true"></i>新規依頼者を登録
+      </button>
+    </div>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div id="client-list-body"></div>
+    </div>
+  </div>
+
+  <!-- CLIENT DETAIL VIEW -->
+  <div id="view-client-detail" style="display:none">
+    <div class="topbar">
+      <div>
+        <button class="btn" onclick="showView('client-list')" style="margin-bottom:8px; font-size:12px; padding:4px 10px;">
+          <i class="ti ti-arrow-left" aria-hidden="true"></i>一覧に戻る
+        </button>
+        <div class="topbar-title" id="detail-title"></div>
+        <div class="topbar-sub" id="detail-sub"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" onclick="editClient()" id="btn-edit-client">
+          <i class="ti ti-edit" aria-hidden="true"></i>編集
+        </button>
+        <button class="btn" style="color:var(--red-text);" onclick="deleteClient()">
+          <i class="ti ti-trash" aria-hidden="true"></i>削除
+        </button>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('hearing')" id="tab-hearing">ヒアリング情報</div>
+      <div class="tab" onclick="switchTab('checklist')" id="tab-checklist">書類チェックリスト</div>
+      <div class="tab" onclick="switchTab('progress')" id="tab-progress">進捗・メモ</div>
+    </div>
+    <div id="tab-content-hearing"></div>
+    <div id="tab-content-checklist" style="display:none"></div>
+    <div id="tab-content-progress" style="display:none"></div>
+  </div>
+</main>
+
+</div>
+
+<!-- New/Edit Client Modal -->
+<div class="modal-overlay" id="modal-client">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-client-title">新規依頼者を登録</div>
+      <button class="modal-close" onclick="closeModal('modal-client')" aria-label="閉じる">×</button>
+    </div>
+    <div id="modal-client-body"></div>
+  </div>
+</div>
+
+<!-- Note Add Modal -->
+<div class="modal-overlay" id="modal-note">
+  <div class="modal" style="width:420px;">
+    <div class="modal-header">
+      <div class="modal-title">メモを追加</div>
+      <button class="modal-close" onclick="closeModal('modal-note')" aria-label="閉じる">×</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">内容</label>
+      <textarea class="form-input" id="note-input" style="min-height:100px;" placeholder="対応内容、確認事項、懸念点など"></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+      <button class="btn" onclick="closeModal('modal-note')">キャンセル</button>
+      <button class="btn btn-primary" onclick="saveNote()">追加</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const STORAGE_KEY = 'kensetsu_clients_v2';
+
+const BUSINESS_TYPES = [
+  '土木工事業','建築工事業','大工工事業','左官工事業','とび・土工工事業',
+  '石工事業','屋根工事業','電気工事業','管工事業','タイル・れんが・ブロック工事業',
+  '鋼構造物工事業','鉄筋工事業','舗装工事業','しゅんせつ工事業','板金工事業',
+  'ガラス工事業','塗装工事業','防水工事業','内装仕上工事業','機械器具設置工事業',
+  '熱絶縁工事業','電気通信工事業','造園工事業','さく井工事業','建具工事業',
+  '水道施設工事業','消防施設工事業','清掃施設工事業','解体工事業'
+];
+
+const COMPANY_TYPES = ['株式会社','合同会社','合名会社','合資会社','個人事業主'];
+const PERMIT_TYPES = ['知事許可（東京都）','知事許可（他道府県）','大臣許可'];
+
+// チェックリスト定義（手引きR7_12 新規申請・一般建設業）
+const CHECKLIST_CATEGORIES = [
+  {
+    id: 'houkoku',
+    name: '① 法定申請書類（様式）',
+    items: [
+      { id: 'f01', name: '建設業許可申請書（第１号）', note: '別紙１・別紙２(1)・別紙３・別紙４を含む', type: 'original', required: true },
+      { id: 'f02', name: '工事経歴書（第２号）', note: '直前決算年度分', type: 'original', required: true },
+      { id: 'f03', name: '直前３年の各事業年度における工事施工金額（第３号）', note: '', type: 'original', required: true },
+      { id: 'f04', name: '使用人数（第４号）', note: '', type: 'original', required: true },
+      { id: 'f05', name: '誓約書（第６号）', note: '役員等全員分・令３条使用人分', type: 'original', required: true },
+      { id: 'f06', name: '常勤役員等証明書（第７号）または第７号の２', note: '経管の経験を証明する様式。どちら該当か確認要', type: 'original', required: true },
+      { id: 'f07', name: '常勤役員等の略歴書（第７号別紙）', note: '第７号の場合。第７号の２の場合は別紙一・二', type: 'original', required: true },
+      { id: 'f08', name: '健康保険等の加入状況（第７号の３）', note: '社会保険・雇用保険加入状況', type: 'original', required: true },
+      { id: 'f09', name: '営業所技術者等証明書（第８号）', note: '新規許可等・区分1として作成', type: 'original', required: true },
+      { id: 'f10', name: '実務経験証明書（第９号）', note: '専技が実務経験による場合', type: 'original', required: false },
+      { id: 'f11', name: '指導監督的実務経験証明書（第10号）', note: '特定建設業の場合（今回は不要）', type: 'original', required: false },
+      { id: 'f12', name: '令３条使用人一覧表（第11号）', note: '従たる営業所がある場合', type: 'original', required: false },
+      { id: 'f13', name: '許可申請者等の住所・生年月日等調書（第12号）', note: '役員等・法定代理人等の全員分', type: 'original', required: true },
+      { id: 'f14', name: '令３条使用人の住所・生年月日等調書（第13号）', note: '令３条使用人がいる場合', type: 'original', required: false },
+      { id: 'f15', name: '株主（出資者）調書（第14号）', note: '法人の場合', type: 'original', required: true },
+      { id: 'f16', name: '貸借対照表（第15号）', note: '法人用（直前決算）', type: 'original', required: true },
+      { id: 'f17', name: '損益計算書・完成工事原価報告書（第16号）', note: '法人用（直前決算）', type: 'original', required: true },
+      { id: 'f18', name: '株主資本等変動計算書（第17号）', note: '法人用', type: 'original', required: true },
+      { id: 'f19', name: '注記表（第17号の２）', note: '法人用', type: 'original', required: true },
+      { id: 'f20', name: '附属明細表（第17号の３）', note: '資本金１億円超または負債200億円超の法人のみ', type: 'original', required: false },
+      { id: 'f20b', name: '貸借対照表（第18号）・損益計算書（第19号）', note: '個人事業主用（どちらか）', type: 'original', required: false },
+      { id: 'f21', name: '登記事項証明書（原本）', note: '商業法人登記　発行3ヶ月以内', type: 'original', required: true },
+      { id: 'f22', name: '営業の沿革（第20号）', note: '', type: 'original', required: true },
+      { id: 'f23', name: '所属建設業者団体（第20号の２）', note: '', type: 'original', required: true },
+      { id: 'f24', name: '主要取引金融機関名（第20号の３）', note: '', type: 'original', required: true },
+    ]
+  },
+  {
+    id: 'kakunin',
+    name: '② 確認書類（添付書類）',
+    items: [
+      { id: 'c01', name: '登記されていないことの証明書（原本）', note: '役員・令３条使用人 全員分　法務局発行　発行3ヶ月以内', type: 'original', required: true },
+      { id: 'c02', name: '身分証明書（原本）', note: '役員・令３条使用人 全員分　本籍地市区町村役場発行　発行3ヶ月以内', type: 'original', required: true },
+      { id: 'c03', name: '常勤役員等（経管）の常勤性を証明する資料', note: '健康保険証（写）、住民票等。出向・兼務の場合は個別確認', type: 'copy', required: true },
+      { id: 'c04', name: '経管の経験を確認する資料', note: '商業登記簿謄本・確定申告書等（経験年数分）', type: 'original', required: true },
+      { id: 'c05', name: '健康保険料・厚生年金保険料の納入確認書類', note: '直近の領収証書または納入証明書（原本）', type: 'original', required: true },
+      { id: 'c06', name: '労働保険概算・確定保険料申告書（写）・領収済通知書（写）', note: '雇用保険料に係るもの', type: 'copy', required: true },
+      { id: 'c07', name: '専任技術者（専技）の常勤性を証明する資料', note: '健康保険証（写）、住民票等', type: 'copy', required: true },
+      { id: 'c08', name: '専技の資格証明書（写）', note: '技術検定合格証・監理技術者資格者証等', type: 'copy', required: false },
+      { id: 'c09', name: '卒業証明書（原本）', note: '専技が学歴＋実務経験の場合', type: 'original', required: false },
+      { id: 'c10', name: '専技の実務経験を確認する資料', note: '工事請負契約書・注文書・通帳等（経験年数分）', type: 'original', required: false },
+      { id: 'c11', name: '定款', note: '法人の場合（写可）', type: 'copy', required: true },
+      { id: 'c12', name: '納税証明書（国税：法人税または所得税）', note: '発行3ヶ月以内　税務署発行', type: 'original', required: true },
+      { id: 'c13', name: '営業所の写真', note: '外観・入口付近・内部・標識等（各複数枚）', type: 'copy', required: true },
+      { id: 'c14', name: '登録免許税領収証書（原本）', note: '一般建設業新規：15万円　浦和税務署納付', type: 'original', required: true },
+    ]
+  },
+  {
+    id: 'jimusho',
+    name: '③ 事務所作成・確認書類',
+    items: [
+      { id: 'o01', name: '業務委任契約書（写）の確認', note: '委任事項・報酬・着手金の確認', type: 'confirm', required: true },
+      { id: 'o02', name: '見積書・請求書の発行確認', note: '報酬額・費用の確認', type: 'confirm', required: true },
+      { id: 'o03', name: '申請前チェックリスト（最終確認）', note: '要件充足・欠格事由該当なしの確認', type: 'confirm', required: true },
+      { id: 'o04', name: '申請書類の綴り順・穴あけ確認', note: '法定書類は番号順、左側２穴', type: 'confirm', required: true },
+      { id: 'o05', name: '手数料納付確認', note: '登録免許税15万円（申請人名義で納付）', type: 'confirm', required: true },
+    ]
+  }
+];
+
+const PROGRESS_STEPS = [
+  '初回面談・受任',
+  'ヒアリング・要件確認',
+  '書類収集中',
+  '申請書類作成',
+  '書類確認・修正',
+  '申請提出',
+  '審査中',
+  '許可取得完了'
+];
+
+function loadClients() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch(e) { return []; }
+}
+function saveClients(clients) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+}
+
+let clients = loadClients();
+let currentClientId = null;
+let currentTab = 'hearing';
+let editingClientId = null;
+
+// ===== VIEW ROUTING =====
+function showView(view) {
+  ['dashboard','client-list','client-detail'].forEach(v => {
+    document.getElementById('view-' + v).style.display = v === view ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const nav = document.getElementById('nav-' + view);
+  if (nav) nav.classList.add('active');
+  if (view === 'dashboard') renderDashboard();
+  if (view === 'client-list') renderClientList();
+}
+
+// ===== RENDER DASHBOARD =====
+function renderDashboard() {
+  const now = new Date();
+  document.getElementById('today-date').textContent = now.toLocaleDateString('ja-JP', { year:'numeric', month:'long', day:'numeric', weekday:'long' });
+
+  const total = clients.length;
+  const active = clients.filter(c => c.status !== 'complete').length;
+  const complete = clients.filter(c => c.status === 'complete').length;
+  const needsAttention = clients.filter(c => {
+    const docs = c.checklist || {};
+    const reqItems = getAllRequiredItems();
+    const missing = reqItems.filter(id => !docs[id]);
+    return c.status !== 'complete' && missing.length > 0;
+  }).length;
+
+  document.getElementById('stats-row').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">総依頼者数</div>
+      <div class="stat-value">${total}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">進行中</div>
+      <div class="stat-value" style="color:var(--accent)">${active}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">許可取得済</div>
+      <div class="stat-value" style="color:var(--green)">${complete}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">未収集書類あり</div>
+      <div class="stat-value" style="color:var(--amber)">${needsAttention}</div>
+    </div>
+  `;
+
+  const activeList = document.getElementById('active-cases-list');
+  const activeCases = clients.filter(c => c.status !== 'complete').slice(0, 5);
+  if (activeCases.length === 0) {
+    activeList.innerHTML = '<div class="empty-state"><p>進行中の案件はありません</p></div>';
+  } else {
+    activeList.innerHTML = activeCases.map(c => {
+      const prog = getProgress(c);
+      return `<div class="client-row" onclick="openClientDetail('${c.id}')">
+        <div class="client-avatar">${getInitials(c.name)}</div>
+        <div class="client-info">
+          <div class="client-name">${c.name || '（未入力）'}</div>
+          <div class="client-detail">${c.companyType || ''} / ${(c.businessTypes||[]).slice(0,2).join('・') || '業種未設定'}</div>
+          <div style="margin-top:6px;">
+            <div class="progress-bar" style="height:4px;"><div class="progress-fill" style="width:${prog}%;background:${prog===100?'var(--green)':'var(--accent)'}"></div></div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div class="status-pill ${getStatusClass(c.status)}">${getStatusLabel(c.status)}</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:4px;">${prog}%</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const attList = document.getElementById('attention-list');
+  const issues = clients.filter(c => c.status !== 'complete' && c.targetDate).map(c => ({
+    c, days: Math.ceil((new Date(c.targetDate) - now) / 86400000)
+  })).filter(x => x.days <= 30).sort((a,b) => a.days - b.days).slice(0,5);
+  if (issues.length === 0) {
+    attList.innerHTML = '<div class="empty-state"><p>期限間近の案件はありません</p></div>';
+  } else {
+    attList.innerHTML = issues.map(({c, days}) => `
+      <div class="client-row" onclick="openClientDetail('${c.id}')">
+        <div class="client-avatar" style="background:var(--amber-light);color:var(--amber-text);">${getInitials(c.name)}</div>
+        <div class="client-info">
+          <div class="client-name">${c.name || '（未入力）'}</div>
+          <div class="client-detail">目標申請日：${c.targetDate}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:13px;font-weight:500;color:${days <= 7 ? 'var(--red)' : 'var(--amber)'}">残${days}日</div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+// ===== CLIENT LIST =====
+function renderClientList() {
+  const body = document.getElementById('client-list-body');
+  if (clients.length === 0) {
+    body.innerHTML = '<div class="empty-state"><i class="ti ti-users" aria-hidden="true"></i><p>依頼者が登録されていません<br>「新規依頼者を登録」から追加してください</p></div>';
+    return;
+  }
+  body.innerHTML = clients.map(c => {
+    const prog = getProgress(c);
+    return `<div class="client-row" onclick="openClientDetail('${c.id}')">
+      <div class="client-avatar">${getInitials(c.name)}</div>
+      <div class="client-info">
+        <div class="client-name">${c.name || '（未入力）'}</div>
+        <div class="client-detail">${c.companyType || ''} ${c.name ? '' : ''} / ${(c.businessTypes||[]).join('・') || '業種未設定'} / ${c.permitType || '許可区分未設定'}</div>
+        <div style="margin-top:6px;display:flex;align-items:center;gap:8px;">
+          <div class="progress-bar" style="flex:1;height:4px;"><div class="progress-fill" style="width:${prog}%;background:${prog===100?'var(--green)':'var(--accent)'}"></div></div>
+          <span style="font-size:11px;color:var(--text3);width:28px;text-align:right;">${prog}%</span>
+        </div>
+      </div>
+      <div class="client-status">
+        <div class="status-pill ${getStatusClass(c.status)}">${getStatusLabel(c.status)}</div>
+        ${c.targetDate ? `<div style="font-size:11px;color:var(--text3);margin-top:4px;">目標：${c.targetDate}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== CLIENT DETAIL =====
+function openClientDetail(id) {
+  currentClientId = id;
+  currentTab = 'hearing';
+  const c = clients.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('detail-title').textContent = c.name || '（名称未入力）';
+  document.getElementById('detail-sub').textContent = (c.companyType || '') + ' / ' + (c.permitType || '');
+  renderHearingTab(c);
+  renderChecklistTab(c);
+  renderProgressTab(c);
+  ['hearing','checklist','progress'].forEach(t => {
+    document.getElementById('tab-content-' + t).style.display = t === currentTab ? '' : 'none';
+    document.getElementById('tab-' + t).classList.toggle('active', t === currentTab);
+  });
+  showView('client-detail');
+  renderSidebarClients();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  const c = clients.find(x => x.id === currentClientId);
+  if (!c) return;
+  ['hearing','checklist','progress'].forEach(t => {
+    document.getElementById('tab-content-' + t).style.display = t === tab ? '' : 'none';
+    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+  });
+  if (tab === 'checklist') renderChecklistTab(c);
+  if (tab === 'progress') renderProgressTab(c);
+}
+
+// ===== HEARING TAB =====
+function renderHearingTab(c) {
+  const el = document.getElementById('tab-content-hearing');
+  const info = c.hearing || {};
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-title" style="justify-content:space-between;">
+        <span><i class="ti ti-clipboard-text" aria-hidden="true"></i>初回ヒアリング情報</span>
+        <button class="btn" style="font-size:12px;padding:4px 10px;" onclick="openEditHearing()">
+          <i class="ti ti-edit" aria-hidden="true"></i>編集
+        </button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px;">
+        ${fieldRow('商号・屋号', c.name)}
+        ${fieldRow('組織形態', c.companyType)}
+        ${fieldRow('代表者氏名', info.repName)}
+        ${fieldRow('代表者生年月日', info.repBirth)}
+        ${fieldRow('本店所在地', info.address)}
+        ${fieldRow('電話番号', info.tel)}
+        ${fieldRow('許可区分', c.permitType)}
+        ${fieldRow('申請業種', (c.businessTypes||[]).join('、'))}
+        ${fieldRow('経営業務管理責任者（経管）', info.kanri)}
+        ${fieldRow('経管の経験内容', info.kanriExp)}
+        ${fieldRow('専任技術者（専技）', info.sengi)}
+        ${fieldRow('専技の資格', info.sengiQual)}
+        ${fieldRow('専技の実務経験年数', info.sengiYears ? info.sengiYears + '年以上' : '')}
+        ${fieldRow('財産的基礎（自己資本額等）', info.financial)}
+        ${fieldRow('社会保険加入状況', info.insurance)}
+        ${fieldRow('目標申請日', c.targetDate)}
+        ${fieldRow('面談日', info.interviewDate)}
+        ${fieldRow('備考・特記事項', info.memo)}
+      </div>
+    </div>
+  `;
+}
+
+function fieldRow(key, val) {
+  return `<div class="field-row">
+    <div class="field-key">${key}</div>
+    <div class="field-val">${val || '<span style="color:var(--text3)">未入力</span>'}</div>
+  </div>`;
+}
+
+function openEditHearing() {
+  const c = clients.find(x => x.id === currentClientId);
+  if (!c) return;
+  editingClientId = c.id;
+  document.getElementById('modal-client-title').textContent = 'ヒアリング情報を編集';
+  renderClientForm(c);
+  openModal('modal-client');
+}
+
+// ===== CHECKLIST TAB =====
+function renderChecklistTab(c) {
+  const el = document.getElementById('tab-content-checklist');
+  const docs = c.checklist || {};
+  const statuses = c.docStatus || {};
+  const all = getAllItems();
+  const done = all.filter(id => docs[id]).length;
+  const prog = all.length > 0 ? Math.round(done / all.length * 100) : 0;
+
+  let html = `
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-size:13px;font-weight:500;">書類収集進捗</div>
+        <div style="font-size:13px;color:var(--accent);font-weight:500;">${done} / ${all.length} 件完了</div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill ${prog === 100 ? 'green' : ''}" style="width:${prog}%"></div></div>
+    </div>
+    <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span style="font-size:12px;color:var(--text2);">凡例：</span>
+      <span class="check-item-badge badge-required">必須</span>
+      <span class="check-item-badge badge-original">原本</span>
+      <span class="check-item-badge badge-copy">写可</span>
+      <span class="check-item-badge badge-confirm">事務所確認</span>
+    </div>
+  `;
+
+  CHECKLIST_CATEGORIES.forEach(cat => {
+    const catItems = cat.items;
+    const catDone = catItems.filter(item => docs[item.id]).length;
+    html += `<div class="checklist-section">
+      <div class="checklist-section-title">
+        <span>${cat.name}</span>
+        <span style="font-size:11px;color:var(--text3);">${catDone}/${catItems.length}</span>
+      </div>`;
+    catItems.forEach(item => {
+      const checked = !!docs[item.id];
+      const typeLabel = { original: '原本', copy: '写可', confirm: '事務所確認' }[item.type] || '';
+      const typeBadge = { original: 'badge-original', copy: 'badge-copy', confirm: 'badge-confirm' }[item.type] || '';
+      html += `<div class="check-item" onclick="toggleDoc('${item.id}')">
+        <input type="checkbox" ${checked ? 'checked' : ''} onclick="event.stopPropagation();toggleDoc('${item.id}')">
+        <div class="check-item-body">
+          <div class="check-item-name ${checked ? 'done' : ''}">
+            ${item.name}
+            ${item.required ? '<span class="check-item-badge badge-required">必須</span>' : ''}
+            <span class="check-item-badge ${typeBadge}">${typeLabel}</span>
+          </div>
+          ${item.note ? `<div class="check-item-meta">${item.note}</div>` : ''}
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  el.innerHTML = html;
+}
+
+function toggleDoc(itemId) {
+  const c = clients.find(x => x.id === currentClientId);
+  if (!c) return;
+  if (!c.checklist) c.checklist = {};
+  c.checklist[itemId] = !c.checklist[itemId];
+  saveClients(clients);
+  renderChecklistTab(c);
+  renderSidebarClients();
+}
+
+// ===== PROGRESS TAB =====
+function renderProgressTab(c) {
+  const el = document.getElementById('tab-content-progress');
+  const step = c.progressStep || 0;
+  const notes = c.notes || [];
+
+  let stepsHtml = '<div class="timeline">';
+  PROGRESS_STEPS.forEach((s, i) => {
+    const cls = i < step ? 'done' : i === step ? 'active' : '';
+    stepsHtml += `<div class="tl-item ${cls}" onclick="setProgressStep(${i})" style="cursor:pointer;">
+      <div class="tl-label">${s}</div>
+      ${i === step ? '<div class="tl-date" style="color:var(--accent)">← 現在のステップ（クリックで変更）</div>' : ''}
+    </div>`;
+  });
+  stepsHtml += '</div>';
+
+  let notesHtml = '';
+  if (notes.length === 0) {
+    notesHtml = '<div style="color:var(--text3);font-size:12px;padding:8px 0;">メモがありません</div>';
+  } else {
+    notesHtml = [...notes].reverse().map(n => `
+      <div class="note-item">
+        <div>${n.text}</div>
+        <div class="note-date">${n.date}</div>
+      </div>
+    `).join('');
+  }
+
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-timeline" aria-hidden="true"></i>進捗ステップ</div>
+        ${stepsHtml}
+      </div>
+      <div class="card">
+        <div class="card-title" style="justify-content:space-between;">
+          <span><i class="ti ti-notes" aria-hidden="true"></i>対応メモ</span>
+          <button class="btn" style="font-size:12px;padding:4px 10px;" onclick="openNoteModal()">
+            <i class="ti ti-plus" aria-hidden="true"></i>追加
+          </button>
+        </div>
+        ${notesHtml}
+      </div>
+    </div>
+  `;
+}
+
+function setProgressStep(step) {
+  const c = clients.find(x => x.id === currentClientId);
+  if (!c) return;
+  c.progressStep = step;
+  if (step === PROGRESS_STEPS.length - 1) c.status = 'complete';
+  else if (step >= 2) c.status = 'active';
+  else c.status = 'new';
+  saveClients(clients);
+  renderProgressTab(c);
+  renderSidebarClients();
+}
+
+function openNoteModal() {
+  document.getElementById('note-input').value = '';
+  openModal('modal-note');
+}
+
+function saveNote() {
+  const c = clients.find(x => x.id === currentClientId);
+  if (!c) return;
+  const text = document.getElementById('note-input').value.trim();
+  if (!text) return;
+  if (!c.notes) c.notes = [];
+  c.notes.push({ text, date: new Date().toLocaleString('ja-JP') });
+  saveClients(clients);
+  closeModal('modal-note');
+  renderProgressTab(c);
+}
+
+// ===== CLIENT FORM =====
+function openNewClientModal() {
+  editingClientId = null;
+  document.getElementById('modal-client-title').textContent = '新規依頼者を登録';
+  renderClientForm(null);
+  openModal('modal-client');
+}
+
+function renderClientForm(c) {
+  const info = (c && c.hearing) || {};
+  const selBiz = (c && c.businessTypes) || [];
+  const bizOptions = BUSINESS_TYPES.map(t =>
+    `<label style="display:flex;align-items:center;gap:6px;font-size:12px;padding:2px 0;cursor:pointer;">
+      <input type="checkbox" value="${t}" ${selBiz.includes(t) ? 'checked' : ''} style="cursor:pointer;"> ${t}
+    </label>`
+  ).join('');
+
+  document.getElementById('modal-client-body').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">商号・屋号 <span class="req">*</span></label>
+          <input class="form-input" id="f-name" value="${c ? c.name || '' : ''}" placeholder="株式会社○○建設">
+        </div>
+        <div class="form-group">
+          <label class="form-label">組織形態</label>
+          <select class="form-input" id="f-companyType">
+            <option value="">選択してください</option>
+            ${COMPANY_TYPES.map(t => `<option value="${t}" ${c && c.companyType === t ? 'selected' : ''}>${t}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">代表者氏名</label>
+          <input class="form-input" id="f-repName" value="${info.repName || ''}" placeholder="山田 太郎">
+        </div>
+        <div class="form-group">
+          <label class="form-label">代表者生年月日</label>
+          <input class="form-input" type="date" id="f-repBirth" value="${info.repBirth || ''}">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">本店所在地</label>
+          <input class="form-input" id="f-address" value="${info.address || ''}" placeholder="東京都○○区...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">電話番号</label>
+          <input class="form-input" id="f-tel" value="${info.tel || ''}" placeholder="03-xxxx-xxxx">
+        </div>
+        <div class="form-group">
+          <label class="form-label">許可区分</label>
+          <select class="form-input" id="f-permitType">
+            <option value="">選択してください</option>
+            ${PERMIT_TYPES.map(t => `<option value="${t}" ${c && c.permitType === t ? 'selected' : ''}>${t}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">申請業種（複数選択可）</label>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px 12px;border:0.5px solid var(--border2);border-radius:var(--radius);padding:10px;max-height:160px;overflow-y:auto;" id="f-bizTypes">
+          ${bizOptions}
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">経営業務管理責任者（経管）</label>
+          <input class="form-input" id="f-kanri" value="${info.kanri || ''}" placeholder="氏名">
+        </div>
+        <div class="form-group">
+          <label class="form-label">経管の経験（概要）</label>
+          <input class="form-input" id="f-kanriExp" value="${info.kanriExp || ''}" placeholder="○○建設(株)取締役 5年 等">
+        </div>
+        <div class="form-group">
+          <label class="form-label">専任技術者（専技）</label>
+          <input class="form-input" id="f-sengi" value="${info.sengi || ''}" placeholder="氏名">
+        </div>
+        <div class="form-group">
+          <label class="form-label">専技の資格・学歴</label>
+          <input class="form-input" id="f-sengiQual" value="${info.sengiQual || ''}" placeholder="２級建築士 / 実務経験10年 等">
+        </div>
+        <div class="form-group">
+          <label class="form-label">専技の実務経験年数</label>
+          <input class="form-input" id="f-sengiYears" value="${info.sengiYears || ''}" placeholder="10">
+        </div>
+        <div class="form-group">
+          <label class="form-label">財産的基礎（自己資本500万円以上等）</label>
+          <input class="form-input" id="f-financial" value="${info.financial || ''}" placeholder="自己資本○百万円 / 500万円以上の確認 等">
+        </div>
+        <div class="form-group">
+          <label class="form-label">社会保険加入状況</label>
+          <input class="form-input" id="f-insurance" value="${info.insurance || ''}" placeholder="健保・厚年・雇保 加入済 等">
+        </div>
+        <div class="form-group">
+          <label class="form-label">目標申請日</label>
+          <input class="form-input" type="date" id="f-targetDate" value="${c ? c.targetDate || '' : ''}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">初回面談日</label>
+          <input class="form-input" type="date" id="f-interviewDate" value="${info.interviewDate || ''}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">備考・特記事項</label>
+        <textarea class="form-input" id="f-memo" placeholder="欠格事由確認事項、経管・専技の注意点、案件特有の懸念など">${info.memo || ''}</textarea>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+        <button class="btn" onclick="closeModal('modal-client')">キャンセル</button>
+        <button class="btn btn-primary" onclick="saveClientForm()">
+          <i class="ti ti-check" aria-hidden="true"></i>保存
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function saveClientForm() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('商号・屋号を入力してください'); return; }
+  const bizChecks = document.querySelectorAll('#f-bizTypes input[type=checkbox]:checked');
+  const businessTypes = Array.from(bizChecks).map(x => x.value);
+
+  const data = {
+    name,
+    companyType: document.getElementById('f-companyType').value,
+    permitType: document.getElementById('f-permitType').value,
+    businessTypes,
+    targetDate: document.getElementById('f-targetDate').value,
+    hearing: {
+      repName: document.getElementById('f-repName').value,
+      repBirth: document.getElementById('f-repBirth').value,
+      address: document.getElementById('f-address').value,
+      tel: document.getElementById('f-tel').value,
+      kanri: document.getElementById('f-kanri').value,
+      kanriExp: document.getElementById('f-kanriExp').value,
+      sengi: document.getElementById('f-sengi').value,
+      sengiQual: document.getElementById('f-sengiQual').value,
+      sengiYears: document.getElementById('f-sengiYears').value,
+      financial: document.getElementById('f-financial').value,
+      insurance: document.getElementById('f-insurance').value,
+      interviewDate: document.getElementById('f-interviewDate').value,
+      memo: document.getElementById('f-memo').value,
+    }
+  };
+
+  if (editingClientId) {
+    const idx = clients.findIndex(x => x.id === editingClientId);
+    if (idx >= 0) {
+      clients[idx] = { ...clients[idx], ...data };
+      saveClients(clients);
+      closeModal('modal-client');
+      openClientDetail(editingClientId);
+    }
+  } else {
+    const newClient = {
+      id: 'c' + Date.now(),
+      status: 'new',
+      progressStep: 0,
+      checklist: {},
+      notes: [],
+      ...data
+    };
+    clients.push(newClient);
+    saveClients(clients);
+    renderSidebarClients();
+    closeModal('modal-client');
+    openClientDetail(newClient.id);
+  }
+}
+
+function editClient() {
+  openEditHearing();
+}
+
+function deleteClient() {
+  const c = clients.find(x => x.id === currentClientId);
+  if (!c) return;
+  if (!confirm(`「${c.name}」を削除しますか？この操作は元に戻せません。`)) return;
+  clients = clients.filter(x => x.id !== currentClientId);
+  saveClients(clients);
+  currentClientId = null;
+  renderSidebarClients();
+  showView('client-list');
+}
+
+// ===== SIDEBAR =====
+function renderSidebarClients() {
+  const el = document.getElementById('sidebar-clients');
+  if (clients.length === 0) {
+    el.innerHTML = '<div class="client-item" style="font-size:11px;color:var(--text3);">依頼者なし</div>';
+    return;
+  }
+  el.innerHTML = clients.map(c => {
+    const prog = getProgress(c);
+    return `<div class="client-item ${c.id === currentClientId ? 'active' : ''}" onclick="openClientDetail('${c.id}')">
+      ${c.name || '（未入力）'}
+      <span class="client-badge ${prog === 100 ? 'done' : ''}">${prog}%</span>
+    </div>`;
+  }).join('');
+}
+
+// ===== MODAL =====
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+// ===== HELPERS =====
+function getInitials(name) {
+  if (!name) return '?';
+  const clean = name.replace(/株式会社|合同会社|合名会社|合資会社/g, '').trim();
+  return clean.substring(0, 2) || name.substring(0, 2);
+}
+
+function getAllItems() {
+  return CHECKLIST_CATEGORIES.flatMap(cat => cat.items.map(i => i.id));
+}
+function getAllRequiredItems() {
+  return CHECKLIST_CATEGORIES.flatMap(cat => cat.items.filter(i => i.required).map(i => i.id));
+}
+
+function getProgress(c) {
+  const all = getAllItems();
+  const docs = c.checklist || {};
+  const done = all.filter(id => docs[id]).length;
+  return all.length > 0 ? Math.round(done / all.length * 100) : 0;
+}
+
+function getStatusClass(s) {
+  if (s === 'complete') return 'pill-done';
+  if (s === 'active') return 'pill-collecting';
+  if (s === 'issue') return 'pill-issue';
+  return 'pill-pending';
+}
+function getStatusLabel(s) {
+  const map = { new: '新規', active: '進行中', complete: '完了', issue: '要確認' };
+  return map[s] || '新規';
+}
+
+// ===== INIT =====
+renderSidebarClients();
+renderDashboard();
+</script>
+</body>
+</html>
